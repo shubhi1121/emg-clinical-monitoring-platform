@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - EMG Clinical Monitoring Platform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+<div class="login-box">
+  <h1>AI Assisted Clinical Monitoring<br>and EMG Analytics Platform</h1>
+  <p class="login-sub">Login to continue</p>
+
+  <div class="tabs">
+    <button id="tabSignin" class="tab active" onclick="showTab('signin')">Sign In</button>
+    <button id="tabSignup" class="tab" onclick="showTab('signup')">Sign Up</button>
+  </div>
+
+  <!-- SIGN IN -->
+  <form id="signinForm">
+    <label>Email</label>
+    <input type="email" id="si_email" placeholder="Enter your email" required>
+    <label>Password</label>
+    <input type="password" id="si_password" placeholder="Enter your password" required>
+    <button type="submit" class="btn-main">Login</button>
+  </form>
+
+  <!-- SIGN UP -->
+  <form id="signupForm" style="display:none;">
+    <label>Full Name</label>
+    <input type="text" id="su_name" placeholder="Enter your name" required>
+    <label>Role</label>
+    <select id="su_role">
+      <option value="Doctor">Doctor</option>
+      <option value="Physiotherapist">Physiotherapist</option>
+      <option value="Researcher">Researcher</option>
+    </select>
+    <label>Email</label>
+    <input type="email" id="su_email" placeholder="Enter your email" required>
+    <label>Password</label>
+    <input type="password" id="su_password" placeholder="Create a password (min 6 characters)" required>
+    <button type="submit" class="btn-main">Create Account</button>
+  </form>
+
+  <p id="msg" class="msg"></p>
+
+  <hr>
+  <button class="btn-demo" onclick="demoLogin()">Continue in Demo Mode (no account needed)</button>
+  <p class="note">Demo project for academic purposes. All patient data shown inside is simulated.
+  AI summaries are decision-support only, not medical diagnoses.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const msg = document.getElementById('msg');
+
+  function showTab(which) {
+    document.getElementById('signinForm').style.display = which === 'signin' ? 'block' : 'none';
+    document.getElementById('signupForm').style.display = which === 'signup' ? 'block' : 'none';
+    document.getElementById('tabSignin').classList.toggle('active', which === 'signin');
+    document.getElementById('tabSignup').classList.toggle('active', which === 'signup');
+    msg.textContent = '';
+  }
+
+  // if already logged in, go straight to dashboard
+  sb.auth.getSession().then(({ data }) => {
+    if (data.session) window.location.href = 'index.html';
+  });
+
+  document.getElementById('signinForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.textContent = 'Logging in...';
+    const { error } = await sb.auth.signInWithPassword({
+      email: document.getElementById('si_email').value.trim(),
+      password: document.getElementById('si_password').value
+    });
+    if (error) { msg.textContent = 'Error: ' + error.message; return; }
+    window.location.href = 'index.html';
+  });
+
+  document.getElementById('signupForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.textContent = 'Creating account...';
+    const { error } = await sb.auth.signUp({
+      email: document.getElementById('su_email').value.trim(),
+      password: document.getElementById('su_password').value,
+      options: { data: {
+        full_name: document.getElementById('su_name').value.trim(),
+        role: document.getElementById('su_role').value
+      }}
+    });
+    if (error) { msg.textContent = 'Error: ' + error.message; return; }
+    msg.textContent = 'Account created. You can sign in now (if email confirmation is ON in Supabase, confirm from your inbox first).';
+    showTab('signin');
+  });
+
+  function demoLogin() {
+    localStorage.setItem('demo_mode', '1');
+    localStorage.setItem('demo_role', 'Doctor');
+    window.location.href = 'index.html';
+  }
+</script>
+</body>
+</html>

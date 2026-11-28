@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - EMG Clinical Monitoring Platform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="site-title">AI Assisted Clinical Monitoring &amp; EMG Analytics Platform</div>
+    <div class="site-sub">Patient records, vitals and EMG signals at one place</div>
+  </div>
+  <div class="header-right">
+    <span id="userInfo"></span>
+    <span id="connBadge" class="badge-online">Online</span>
+    <button class="btn-small" onclick="toggleOffline()">Go Offline (simulate)</button>
+    <button class="btn-small" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div id="offlineBar" class="offline-bar" style="display:none;">
+  You are offline. Data is being saved on this device and will sync when the connection comes back.
+  <span id="queueInfo"></span>
+</div>
+
+<div class="container">
+
+  <!-- LEFT : patient list -->
+  <div class="panel patient-panel">
+    <h3>Patients</h3>
+    <div id="patientList"></div>
+    <p class="small-note" id="roleNote"></p>
+  </div>
+
+  <!-- RIGHT : details -->
+  <div class="main-col">
+
+    <div class="panel">
+      <h3 id="patientTitle">Patient Details</h3>
+      <div class="vitals-row" id="vitalsRow"></div>
+    </div>
+
+    <div class="panel">
+      <h3>EMG Signal (Simulated) - Biceps Muscle</h3>
+      <canvas id="emgCanvas" width="860" height="170"></canvas>
+      <div class="emg-values">
+        <div class="emg-box">RMS Amplitude<br><b id="rmsVal">-</b> uV</div>
+        <div class="emg-box">Peak Amplitude<br><b id="peakVal">-</b> uV</div>
+        <div class="emg-box">Mean Frequency<br><b id="freqVal">-</b> Hz</div>
+        <div class="emg-box">Activation<br><b id="actVal">-</b> %</div>
+      </div>
+      <button class="btn-main btn-inline" onclick="doContract()">Simulate Muscle Contraction</button>
+      <button class="btn-inline btn-grey" onclick="doRest()">Rest</button>
+      <p class="small-note">EMG records the electrical activity of muscles. When the muscle contracts,
+      the signal becomes stronger. Physiotherapists use this to check recovery progress.</p>
+    </div>
+
+    <div class="panel ai-panel">
+      <h3>AI Summary (Decision Support Only)</h3>
+      <div id="aiText"></div>
+      <button class="btn-main btn-inline" onclick="makeSummary()">Generate Summary Again</button>
+      <p class="warn-note">Note: This summary is only for decision support. It is NOT a medical diagnosis.
+      Final decision is always taken by the doctor.</p>
+    </div>
+
+  </div>
+</div>
+
+<footer>Demo project - all data is simulated. Made for academic demonstration.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
