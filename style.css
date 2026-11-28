@@ -1,0 +1,76 @@
+/* Simple light theme - plain CSS, no framework */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f2f4f7; color: #222; }
+
+/* ---------- header ---------- */
+header { background: #1565c0; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.site-title { font-size: 18px; font-weight: bold; }
+.site-sub { font-size: 12px; color: #cfdef5; margin-top: 2px; }
+.header-right { display: flex; align-items: center; gap: 10px; font-size: 13px; flex-wrap: wrap; }
+.badge-online { background: #2e7d32; color: #fff; padding: 3px 10px; border-radius: 10px; font-size: 12px; }
+.badge-offline { background: #c62828; color: #fff; padding: 3px 10px; border-radius: 10px; font-size: 12px; }
+.btn-small { background: #fff; color: #1565c0; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+.btn-small:hover { background: #e3ecf7; }
+
+.offline-bar { background: #fff3cd; border-bottom: 1px solid #e0c36a; color: #6b5510; padding: 8px 20px; font-size: 13px; }
+
+/* ---------- layout ---------- */
+.container { display: flex; gap: 16px; padding: 16px 20px; align-items: flex-start; }
+.patient-panel { width: 300px; flex-shrink: 0; }
+.main-col { flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.panel { background: #fff; border: 1px solid #d5dbe1; border-radius: 6px; padding: 16px; }
+.panel h3 { margin: 0 0 12px 0; font-size: 16px; color: #1565c0; border-bottom: 1px solid #e3e8ee; padding-bottom: 8px; }
+@media (max-width: 850px) { .container { flex-direction: column; } .patient-panel { width: 100%; } }
+
+/* ---------- patients ---------- */
+.patient-card { border: 1px solid #d5dbe1; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; cursor: pointer; background: #fff; }
+.patient-card:hover { border-color: #1565c0; }
+.patient-card.selected { border-color: #1565c0; background: #eef4fb; }
+.patient-card .pname { font-weight: bold; font-size: 14px; }
+.patient-card .pmeta { font-size: 12px; color: #555; margin-top: 3px; line-height: 1.5; }
+.status { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-top: 6px; color: #fff; }
+.status-stable { background: #2e7d32; }
+.status-monitor { background: #ef8f00; }
+.status-review { background: #c62828; }
+
+/* ---------- vitals ---------- */
+.vitals-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.vital-box { border: 1px solid #d5dbe1; border-radius: 6px; padding: 10px 14px; text-align: center; min-width: 105px; background: #fafbfc; }
+.vital-box .vnum { font-size: 20px; font-weight: bold; }
+.vital-box .vlabel { font-size: 11px; color: #555; margin-top: 2px; }
+.ok { color: #2e7d32; } .warn { color: #ef8f00; } .bad { color: #c62828; }
+
+/* ---------- EMG ---------- */
+canvas { width: 100%; border: 1px solid #d5dbe1; border-radius: 4px; background: #fff; }
+.emg-values { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+.emg-box { border: 1px solid #d5dbe1; border-radius: 6px; padding: 8px 14px; font-size: 12px; color: #555; background: #fafbfc; text-align: center; }
+.emg-box b { font-size: 16px; color: #222; }
+
+/* ---------- buttons / notes ---------- */
+.btn-main { background: #1565c0; color: #fff; border: none; padding: 9px 18px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+.btn-main:hover { background: #0d47a1; }
+.btn-inline { width: auto; margin-top: 6px; }
+.btn-grey { background: #eceff1; color: #333; border: 1px solid #cfd8dc; padding: 9px 18px; border-radius: 4px; cursor: pointer; font-size: 14px; margin-top: 6px; }
+.small-note { font-size: 12px; color: #666; line-height: 1.6; }
+.ai-panel { background: #f7fafd; }
+#aiText { font-size: 14px; line-height: 1.7; }
+#aiText ul { margin: 6px 0 6px 18px; padding: 0; }
+.warn-note { font-size: 12px; color: #8a6d00; background: #fff8e1; border: 1px solid #e0c36a; border-radius: 4px; padding: 8px 10px; line-height: 1.5; }
+footer { text-align: center; font-size: 12px; color: #888; padding: 14px; }
+
+/* ---------- login page ---------- */
+.login-body { background: #eef2f6; }
+.login-box { background: #fff; width: 400px; max-width: 92vw; margin: 50px auto; padding: 28px; border: 1px solid #d5dbe1; border-radius: 8px; }
+.login-box h1 { font-size: 19px; color: #1565c0; text-align: center; line-height: 1.4; margin: 0 0 4px 0; }
+.login-sub { text-align: center; color: #555; font-size: 13px; margin: 0 0 18px 0; }
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tab { flex: 1; padding: 8px; background: #eceff1; border: 1px solid #cfd8dc; border-radius: 4px; cursor: pointer; font-size: 14px; }
+.tab.active { background: #1565c0; color: #fff; border-color: #1565c0; }
+.login-box label { display: block; font-size: 13px; margin: 12px 0 5px 0; color: #333; }
+.login-box input, .login-box select { width: 100%; padding: 9px; border: 1px solid #b9c2cc; border-radius: 4px; font-size: 14px; }
+.login-box .btn-main { width: 100%; margin-top: 18px; }
+.btn-demo { width: 100%; padding: 9px; background: #fff; border: 1px solid #1565c0; color: #1565c0; border-radius: 4px; cursor: pointer; font-size: 14px; margin-top: 6px; }
+.btn-demo:hover { background: #eef4fb; }
+.msg { font-size: 13px; color: #c62828; min-height: 18px; margin-top: 12px; line-height: 1.5; }
+.note { font-size: 11px; color: #888; text-align: center; line-height: 1.6; margin-top: 14px; }
+hr { border: none; border-top: 1px solid #e3e8ee; margin: 18px 0 10px 0; }
